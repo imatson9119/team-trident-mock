@@ -4,7 +4,7 @@ import { news } from "@/data/news";
 
 export const dynamic = "force-static";
 
-const BASE = "https://teamtrident.example.com";
+const BASE = `https://imatson9119.github.io${process.env.NEXT_BASE_PATH ?? ""}`;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
