@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { Facebook, Linkedin, Mail, MapPin, Phone, Printer } from "lucide-react";
+import { Mail, MapPin, Phone, Printer } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
+import { FacebookIcon, LinkedInIcon } from "@/components/brand/SocialIcons";
 import { footerColumns } from "@/data/nav";
 import { site } from "@/data/site";
 import { useConsent } from "@/lib/useConsent";
@@ -67,7 +68,7 @@ export function Footer() {
                 aria-label="Team Trident on LinkedIn"
                 className="rounded-full border border-abyss-700 p-2.5 hover:border-current-400 hover:text-current-300"
               >
-                <Linkedin aria-hidden="true" className="h-4 w-4" />
+                <LinkedInIcon className="h-4 w-4" />
               </a>
               <a
                 href={site.social.facebook}
@@ -76,7 +77,7 @@ export function Footer() {
                 aria-label="Team Trident on Facebook"
                 className="rounded-full border border-abyss-700 p-2.5 hover:border-current-400 hover:text-current-300"
               >
-                <Facebook aria-hidden="true" className="h-4 w-4" />
+                <FacebookIcon className="h-4 w-4" />
               </a>
             </div>
           </div>
