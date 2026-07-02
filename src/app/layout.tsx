@@ -30,6 +30,11 @@ export const metadata: Metadata = {
   },
   description:
     "Veteran-owned staffing and recruitment for offshore, subsea, energy, renewables, and aerospace. Connecting companies with highly skilled people since 2006.",
+  icons: { icon: "/favicon.svg" },
+  openGraph: {
+    siteName: "Team Trident",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
