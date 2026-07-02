@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  /* ---- Depth & Precision palette ---- */
+  --color-abyss-950: #060f1a;
+  --color-abyss-900: #0a1a2b;
+  --color-abyss-800: #10283e;
+  --color-abyss-700: #1a3a57;
+  --color-abyss-600: #26506f;
+
+  --color-current-700: #0b7c77;
+  --color-current-500: #0fa8a0;
+  --color-current-400: #2dd4bf;
+  --color-current-300: #5eead4;
+
+  --color-brass-600: #c9862a;
+  --color-brass-500: #e8a33d;
+  --color-brass-400: #f2b95c;
+
+  --color-foam-50: #f5f8f9;
+  --color-foam-100: #e8eef1;
+  --color-foam-200: #d5dfe5;
+
+  --color-ink: #22303c;
+  --color-ink-soft: #4a5c6b;
+  --color-mist-400: #8fa3b0;
+  --color-mist-300: #b3c2cc;
+
+  /* ---- Typography ---- */
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  /* ---- Motion ---- */
+  --animate-drift: drift 14s ease-in-out infinite alternate;
+  --animate-sonar: sonar 5s ease-out infinite;
+
+  @keyframes drift {
+    from {
+      transform: translateX(-2.5%) translateY(0);
+    }
+    to {
+      transform: translateX(2.5%) translateY(-1.5%);
+    }
+  }
+  @keyframes sonar {
+    0% {
+      transform: scale(0.6);
+      opacity: 0.5;
+    }
+    100% {
+      transform: scale(1.35);
+      opacity: 0;
+    }
+  }
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--color-foam-50);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  text-rendering: optimizeLegibility;
+}
+
+/* Headings default to the display face */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+::selection {
+  background: var(--color-current-400);
+  color: var(--color-abyss-950);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-current-500);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Utility: eyebrow label used across sections */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* Utility: reveal-on-scroll states (activated by the Reveal component) */
+@utility reveal-hidden {
+  opacity: 0;
+  transform: translateY(1.25rem);
+}
+
+@utility reveal-shown {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.55s ease-out,
+    transform 0.55s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-hidden {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-shown {
+    transition: none;
+  }
+}
