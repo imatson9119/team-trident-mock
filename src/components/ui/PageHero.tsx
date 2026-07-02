@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { DepthGradient } from "@/components/brand/DepthGradient";
+import { ChartGrid } from "@/components/brand/ChartGrid";
 
 export function PageHero({
   eyebrow,
@@ -14,18 +14,18 @@ export function PageHero({
 }) {
   return (
     <section className="relative overflow-hidden">
-      <DepthGradient />
-      <div className="relative mx-auto max-w-7xl px-6 pt-24 pb-20 md:pt-32 md:pb-24">
-        <p className="eyebrow mb-4 text-current-400">{eyebrow}</p>
-        <h1 className="max-w-3xl text-4xl font-bold text-white sm:text-5xl md:text-6xl">
+      <ChartGrid contours />
+      <div className="relative mx-auto max-w-7xl px-6 pt-20 pb-16 md:pt-28 md:pb-20">
+        <p className="eyebrow text-mist-300">{eyebrow}</p>
+        <h1 className="mt-6 max-w-4xl text-5xl text-foam-50 sm:text-6xl md:text-7xl">
           {title}
         </h1>
         {lede && (
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mist-300">
+          <p className="mt-6 max-w-2xl border-l border-foam-50/25 pl-5 text-lg leading-relaxed text-mist-300">
             {lede}
           </p>
         )}
-        {children && <div className="mt-8 flex flex-wrap gap-4">{children}</div>}
+        {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
       </div>
     </section>
   );

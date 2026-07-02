@@ -82,7 +82,7 @@ export default function RecruitingPage() {
         <div className="mx-auto max-w-7xl px-6 py-20 md:py-28">
           <div className="grid items-center gap-14 lg:grid-cols-2">
             <Reveal>
-              <p className="eyebrow text-current-400">Success story</p>
+              <p className="eyebrow text-mist-300">Success story</p>
               <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
                 Four candidates. Three finalists. Two offers.
               </h2>

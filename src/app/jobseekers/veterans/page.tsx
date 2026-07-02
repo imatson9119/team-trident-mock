@@ -40,7 +40,7 @@ export default function VeteransPage() {
         eyebrow="Military & veteran recruitment"
         title={
           <>
-            Veteran-owned. <span className="text-current-400">Values-driven.</span>
+            Veteran-owned. <span className="text-brass-400">Values-driven.</span>
           </>
         }
         lede="Team Trident was founded in 2006 by Marine Corps veteran Rod Long and Navy veteran Rick Restivo to bridge military personnel into offshore energy and subsea construction careers. We are veterans assisting veterans — helping you translate your service into your next profession."
@@ -64,8 +64,8 @@ export default function VeteransPage() {
             {strengths.map(({ icon: Icon, title, text }, i) => (
               <Reveal key={title} delay={i * 100} className="h-full">
                 <Card className="h-full">
-                  <span className="w-fit rounded-lg bg-current-500/10 p-3 inline-block">
-                    <Icon aria-hidden="true" className="h-7 w-7 text-current-700" />
+                  <span className="inline-block">
+                    <Icon aria-hidden="true" className="h-7 w-7 text-brass-600" />
                   </span>
                   <h3 className="mt-5 text-xl font-bold text-abyss-900">{title}</h3>
                   <p className="mt-3 leading-relaxed text-ink-soft">{text}</p>
@@ -81,7 +81,7 @@ export default function VeteransPage() {
         <div className="relative mx-auto max-w-7xl px-6 py-20 md:py-28">
           <div className="grid items-center gap-14 lg:grid-cols-2">
             <Reveal>
-              <p className="eyebrow text-current-400">Our commitment</p>
+              <p className="eyebrow text-mist-300">Our commitment</p>
               <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
                 A culture built by people who served.
               </h2>
@@ -112,7 +112,7 @@ export default function VeteransPage() {
       </section>
 
       <CTABand
-        title="Your next mission starts here."
+        title="From service to sea."
         lede="Bring your DD-214 and your work ethic — we'll help with the rest."
       >
         <ButtonLink href="/jobs" size="lg">

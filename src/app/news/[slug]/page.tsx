@@ -5,7 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { CTABand } from "@/components/ui/CTABand";
-import { DepthGradient } from "@/components/brand/DepthGradient";
+import { ChartGrid } from "@/components/brand/ChartGrid";
 import { formatDate } from "@/lib/format";
 import { getArticle, news } from "@/data/news";
 import type { ArticleBlock } from "@/types";
@@ -75,7 +75,7 @@ export default async function ArticlePage({
   return (
     <>
       <section className="relative overflow-hidden">
-        <DepthGradient />
+        <ChartGrid contours />
         <div className="relative mx-auto max-w-3xl px-6 pt-20 pb-16 md:pt-28 md:pb-20">
           <Link
             href="/news"

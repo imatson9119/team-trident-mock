@@ -14,12 +14,12 @@ export function Card({
   return (
     <div
       className={[
-        "rounded-xl p-7",
+        "border p-7",
         onDark
-          ? "border border-abyss-700 bg-abyss-800 shadow-lg shadow-current-400/5"
-          : "border border-foam-200 bg-white shadow-lg shadow-abyss-900/5",
+          ? "border-abyss-700 bg-abyss-800"
+          : "border-foam-200 bg-white",
         hover
-          ? "transition-transform duration-200 motion-safe:hover:-translate-y-1"
+          ? "transition-colors duration-150 hover:border-brass-500"
           : "",
         className ?? "",
       ].join(" ")}

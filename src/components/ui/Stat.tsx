@@ -8,16 +8,20 @@ export function Stat({
   onDark?: boolean;
 }) {
   return (
-    <div>
+    <div
+      className={`border-t pt-3 ${onDark ? "border-foam-50/25" : "border-ink/30"}`}
+    >
       <p
-        className={`font-mono text-4xl font-medium tracking-tight sm:text-5xl ${
-          onDark ? "text-current-300" : "text-current-700"
+        className={`font-display text-4xl font-bold sm:text-5xl ${
+          onDark ? "text-foam-50" : "text-abyss-900"
         }`}
       >
         {value}
       </p>
       <p
-        className={`mt-2 text-sm ${onDark ? "text-mist-300" : "text-ink-soft"}`}
+        className={`mt-2 font-mono text-[11px] uppercase tracking-[0.12em] ${
+          onDark ? "text-mist-400" : "text-ink-soft"
+        }`}
       >
         {label}
       </p>

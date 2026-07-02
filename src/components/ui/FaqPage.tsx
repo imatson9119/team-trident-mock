@@ -33,17 +33,17 @@ export function FaqPageLayout({
       <PageHero eyebrow="Frequently asked questions" title={title} lede={intro} />
 
       <section className="bg-foam-50">
-        <div className="mx-auto max-w-3xl px-6 py-16 md:py-20">
+        <div className="mx-auto max-w-4xl px-6 py-16 md:py-20">
           <nav aria-label="FAQ sections" className="mb-10 flex flex-wrap gap-2">
             {tabs.map((tab) => (
               <Link
                 key={tab.href}
                 href={tab.href}
                 aria-current={tab.href === activeHref ? "page" : undefined}
-                className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
+                className={`border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors ${
                   tab.href === activeHref
-                    ? "border-current-500 bg-current-500 text-white"
-                    : "border-foam-200 bg-white text-ink-soft hover:border-current-500/50"
+                    ? "border-ink bg-ink text-foam-50"
+                    : "border-foam-200 bg-white text-ink-soft hover:border-ink"
                 }`}
               >
                 {tab.label}

@@ -18,7 +18,7 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Contact"
-        title="Let's talk."
+        title="Reach the office."
         lede="Hiring for a project, hunting for a role, or just have a question — the right person on our team will get back to you quickly."
       />
 
@@ -96,7 +96,7 @@ export default function ContactPage() {
                       target="_blank"
                       rel="noreferrer"
                       aria-label="Team Trident on LinkedIn"
-                      className="rounded-full border border-foam-200 p-3 text-ink-soft hover:border-current-500 hover:text-current-700"
+                      className="border border-foam-200 p-3 text-ink-soft hover:border-ink hover:text-brass-600"
                     >
                       <LinkedInIcon className="h-5 w-5" />
                     </a>
@@ -105,7 +105,7 @@ export default function ContactPage() {
                       target="_blank"
                       rel="noreferrer"
                       aria-label="Team Trident on Facebook"
-                      className="rounded-full border border-foam-200 p-3 text-ink-soft hover:border-current-500 hover:text-current-700"
+                      className="border border-foam-200 p-3 text-ink-soft hover:border-ink hover:text-brass-600"
                     >
                       <FacebookIcon className="h-5 w-5" />
                     </a>

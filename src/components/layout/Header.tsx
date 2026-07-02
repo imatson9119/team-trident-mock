@@ -9,7 +9,12 @@ import { ButtonLink } from "@/components/ui/Button";
 import { headerNav } from "@/data/nav";
 import { MobileMenu } from "./MobileMenu";
 
-function Dropdown({
+/**
+ * Top-level items with children are real links to their hub page; the
+ * dropdown opens on hover/focus, and a separate chevron button toggles it
+ * for keyboard and touch. Clicking the label always navigates.
+ */
+function NavGroup({
   group,
   open,
   onOpen,
@@ -26,34 +31,44 @@ function Dropdown({
       onMouseEnter={onOpen}
       onMouseLeave={onClose}
     >
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-haspopup="true"
-        onClick={open ? onClose : onOpen}
-        className="flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium text-foam-100 hover:text-current-300"
-      >
-        {group.label}
-        <ChevronDown
-          aria-hidden="true"
-          className={`h-4 w-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
-        />
-      </button>
+      <span className="flex items-center">
+        <Link
+          href={group.href!}
+          className="px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-ink hover:text-brass-600"
+        >
+          {group.label}
+        </Link>
+        <button
+          type="button"
+          aria-label={`${group.label} submenu`}
+          aria-expanded={open}
+          aria-haspopup="true"
+          onClick={open ? onClose : onOpen}
+          className="-ml-2 p-1 text-ink-soft hover:text-brass-600"
+        >
+          <ChevronDown
+            aria-hidden="true"
+            className={`h-3.5 w-3.5 transition-transform duration-150 ${open ? "rotate-180" : ""}`}
+          />
+        </button>
+      </span>
       {open && (
-        <div className="absolute left-0 top-full z-40 w-72 pt-2">
-          <div className="overflow-hidden rounded-xl border border-abyss-700 bg-abyss-800 p-2 shadow-2xl">
-            {group.links!.map((link) => (
+        <div className="absolute left-0 top-full z-40 w-72 pt-1">
+          <div className="border border-ink bg-foam-50">
+            {group.links!.map((link, i) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={onClose}
-                className="block rounded-lg px-4 py-3 hover:bg-abyss-700/60"
+                className={`block px-4 py-3 hover:bg-foam-100 ${
+                  i > 0 ? "border-t border-foam-200" : ""
+                }`}
               >
-                <span className="block text-sm font-semibold text-white">
+                <span className="block font-display text-base font-semibold text-abyss-900">
                   {link.label}
                 </span>
                 {link.description && (
-                  <span className="mt-0.5 block text-xs text-mist-400">
+                  <span className="mt-0.5 block text-xs text-ink-soft">
                     {link.description}
                   </span>
                 )}
@@ -78,7 +93,7 @@ export function Header() {
     setMobileOpen(false);
   }, [pathname]);
 
-  // Close dropdown on Escape or outside click
+  // Close dropdown on Escape or outside interaction
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpenGroup(null);
@@ -97,22 +112,22 @@ export function Header() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-abyss-700/60 bg-abyss-900/90 text-white backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-ink/20 bg-foam-50/95 text-ink backdrop-blur">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-brass-500 focus:px-4 focus:py-2 focus:text-abyss-950"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-brass-600 focus:px-4 focus:py-2 focus:text-white"
       >
         Skip to content
       </a>
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-6 py-3">
-        <Link href="/" aria-label="Team Trident home" className="shrink-0">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4">
+        <Link href="/" aria-label="Team Trident home" className="shrink-0 text-ink">
           <Logo />
         </Link>
 
-        <nav ref={navRef} aria-label="Main" className="hidden items-center lg:flex">
+        <nav ref={navRef} aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {headerNav.map((group) =>
             group.links ? (
-              <Dropdown
+              <NavGroup
                 key={group.label}
                 group={group}
                 open={openGroup === group.label}
@@ -123,7 +138,7 @@ export function Header() {
               <Link
                 key={group.label}
                 href={group.href!}
-                className="rounded-full px-4 py-2 text-sm font-medium text-foam-100 hover:text-current-300"
+                className="px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-ink hover:text-brass-600"
               >
                 {group.label}
               </Link>
@@ -133,7 +148,7 @@ export function Header() {
 
         <div className="hidden items-center gap-3 lg:flex">
           <ButtonLink href="/jobs" size="md">
-            Find a Job
+            Find a job
           </ButtonLink>
         </div>
 
@@ -142,7 +157,7 @@ export function Header() {
           aria-label="Open menu"
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen(true)}
-          className="rounded-lg p-2 hover:bg-abyss-800 lg:hidden"
+          className="p-2 hover:text-brass-600 lg:hidden"
         >
           <Menu aria-hidden="true" className="h-6 w-6" />
         </button>

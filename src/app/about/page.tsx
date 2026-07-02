@@ -20,7 +20,7 @@ export default function AboutPage() {
         eyebrow="About us"
         title={
           <>
-            Team Trident. <span className="text-current-400">The team you trust.</span>
+            Team Trident. <span className="text-brass-400">The team you trust.</span>
           </>
         }
         lede={`Established in Houston in ${site.founded}, we connect clients with skilled professionals across the globe — bringing nearly two decades of staffing experience to jobseekers and employers alike.`}
@@ -59,7 +59,7 @@ export default function AboutPage() {
       <section className="relative overflow-hidden bg-abyss-900">
         <div className="mx-auto max-w-4xl px-6 py-20 text-center md:py-28">
           <Reveal>
-            <p className="eyebrow text-current-400">Our culture</p>
+            <p className="eyebrow text-mist-300">Our culture</p>
             <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
               Our people are our strength.
             </h2>

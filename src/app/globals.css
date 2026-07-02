@@ -1,58 +1,50 @@
 @import "tailwindcss";
 
 @theme {
-  /* ---- Depth & Precision palette ---- */
-  --color-abyss-950: #060f1a;
-  --color-abyss-900: #0a1a2b;
-  --color-abyss-800: #10283e;
-  --color-abyss-700: #1a3a57;
-  --color-abyss-600: #26506f;
+  /* ---- Ink & Signal palette ----
+     Paper field, flat ink navy, chart-steel secondary, safety-orange signal.
+     Token names are stable; values define the brand. */
+  --color-abyss-950: #0b131d;
+  --color-abyss-900: #101b29;
+  --color-abyss-800: #182636;
+  --color-abyss-700: #263a50;
+  --color-abyss-600: #33506e;
 
-  --color-current-700: #0b7c77;
-  --color-current-500: #0fa8a0;
-  --color-current-400: #2dd4bf;
-  --color-current-300: #5eead4;
+  /* chart steel (links, secondary accents) */
+  --color-current-700: #2c4d69;
+  --color-current-500: #3e688c;
+  --color-current-400: #5c88a8;
+  --color-current-300: #8fb0c8;
 
-  --color-brass-600: #c9862a;
-  --color-brass-500: #e8a33d;
-  --color-brass-400: #f2b95c;
+  /* safety orange (signals, CTAs) */
+  --color-brass-600: #c24812;
+  --color-brass-500: #e05a1f;
+  --color-brass-400: #f2703b;
 
-  --color-foam-50: #f5f8f9;
-  --color-foam-100: #e8eef1;
-  --color-foam-200: #d5dfe5;
+  /* paper */
+  --color-foam-50: #f7f5ef;
+  --color-foam-100: #efebe1;
+  --color-foam-200: #dcd6c6;
 
-  --color-ink: #22303c;
-  --color-ink-soft: #4a5c6b;
-  --color-mist-400: #8fa3b0;
-  --color-mist-300: #b3c2cc;
+  --color-ink: #1b2733;
+  --color-ink-soft: #4e5a66;
+  --color-mist-400: #93a0ac;
+  --color-mist-300: #b4bec7;
 
   /* ---- Typography ---- */
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow-condensed), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 
-  /* ---- Motion ---- */
-  --animate-drift: drift 14s ease-in-out infinite alternate;
-  --animate-sonar: sonar 5s ease-out infinite;
+  /* ---- Geometry: ruled, near-square. No soft blobs, no floating cards. ---- */
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
 
-  @keyframes drift {
-    from {
-      transform: translateX(-2.5%) translateY(0);
-    }
-    to {
-      transform: translateX(2.5%) translateY(-1.5%);
-    }
-  }
-  @keyframes sonar {
-    0% {
-      transform: scale(0.6);
-      opacity: 0.5;
-    }
-    100% {
-      transform: scale(1.35);
-      opacity: 0;
-    }
-  }
+  --shadow-sm: 0 0 #0000;
+  --shadow-lg: 0 0 #0000;
+  --shadow-2xl: 0 16px 40px -20px rgb(11 19 29 / 0.35);
 }
 
 :root {
@@ -76,53 +68,56 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Headings default to the display face */
+/* Display headings: condensed, set like industrial signage */
 h1,
-h2,
+h2 {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 0.95;
+  font-weight: 700;
+}
+
 h3,
 h4 {
   font-family: var(--font-display);
-  letter-spacing: -0.015em;
+  letter-spacing: 0.01em;
 }
 
 ::selection {
-  background: var(--color-current-400);
-  color: var(--color-abyss-950);
+  background: var(--color-brass-500);
+  color: var(--color-foam-50);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-current-500);
+  outline: 2px solid var(--color-brass-600);
   outline-offset: 2px;
-  border-radius: 2px;
 }
 
-/* Utility: eyebrow label used across sections */
+/* Ledger label: mono kicker with a signal tick */
 @utility eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
+  border-left: 3px solid var(--color-brass-500);
+  padding-left: 0.65rem;
 }
 
-/* Utility: reveal-on-scroll states (activated by the Reveal component) */
+/* Reveal-on-scroll: a quiet fade, nothing airborne */
 @utility reveal-hidden {
   opacity: 0;
-  transform: translateY(1.25rem);
 }
 
 @utility reveal-shown {
   opacity: 1;
-  transform: translateY(0);
-  transition:
-    opacity 0.55s ease-out,
-    transform 0.55s ease-out;
+  transition: opacity 0.4s ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal-hidden {
     opacity: 1;
-    transform: none;
   }
   .reveal-shown {
     transition: none;

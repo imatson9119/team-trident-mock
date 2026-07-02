@@ -13,6 +13,7 @@ export interface NavGroup {
 export const headerNav: NavGroup[] = [
   {
     label: "Employers",
+    href: "/employers",
     links: [
       {
         label: "Employer Overview",
@@ -38,6 +39,7 @@ export const headerNav: NavGroup[] = [
   },
   {
     label: "Jobseekers",
+    href: "/jobseekers",
     links: [
       {
         label: "Jobseeker Overview",
@@ -58,6 +60,7 @@ export const headerNav: NavGroup[] = [
   },
   {
     label: "About",
+    href: "/about",
     links: [
       { label: "Our Story", href: "/about", description: "Since 2006" },
       {
@@ -75,6 +78,7 @@ export const headerNav: NavGroup[] = [
   { label: "News", href: "/news" },
   {
     label: "FAQ",
+    href: "/faq/employers",
     links: [
       {
         label: "Employer FAQ",

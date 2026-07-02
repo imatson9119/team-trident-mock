@@ -46,7 +46,7 @@ export default function EmployersPage() {
         title={
           <>
             Empowering industries with highly skilled{" "}
-            <span className="text-current-400">people</span>.
+            <span className="text-brass-400">people</span>.
           </>
         }
         lede={`Since ${site.founded}, Team Trident has supplied skilled personnel to demanding industries worldwide. An extensive network and a specialized recruiting approach mean you interview fewer candidates — and hire better ones.`}
@@ -68,10 +68,10 @@ export default function EmployersPage() {
               <Reveal key={href} delay={i * 100} className="h-full">
                 <Link
                   href={href}
-                  className="group flex h-full flex-col rounded-xl border border-foam-200 bg-white p-8 shadow-lg shadow-abyss-900/5 transition-all duration-200 hover:border-current-500/50 motion-safe:hover:-translate-y-1"
+                  className="group flex h-full flex-col rounded-xl border border-foam-200 bg-white p-8 shadow-lg shadow-abyss-900/5 transition-colors duration-150 hover:border-brass-500"
                 >
-                  <span className="w-fit rounded-lg bg-current-500/10 p-3">
-                    <Icon aria-hidden="true" className="h-7 w-7 text-current-700" />
+                  <span className="inline-block">
+                    <Icon aria-hidden="true" className="h-7 w-7 text-brass-600" />
                   </span>
                   <h3 className="mt-5 text-xl font-bold text-abyss-900 group-hover:text-current-700">
                     {name}

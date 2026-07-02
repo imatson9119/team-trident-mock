@@ -15,10 +15,12 @@ export function FormSuccess({
   return (
     <div
       role="status"
-      className="flex flex-col items-center rounded-xl border border-current-500/30 bg-current-500/5 px-6 py-12 text-center"
+      className="flex flex-col items-center border-2 border-ink bg-white px-6 py-12 text-center"
     >
-      <CheckCircle2 aria-hidden="true" className="h-12 w-12 text-current-500" />
-      <h3 className="mt-4 text-xl font-bold text-abyss-900">{title}</h3>
+      <CheckCircle2 aria-hidden="true" className="h-10 w-10 text-brass-600" />
+      <h3 className="mt-4 font-display text-2xl font-bold uppercase text-abyss-900">
+        {title}
+      </h3>
       <p className="mt-2 max-w-md text-ink-soft">{message}</p>
       <Button variant="secondary" className="mt-6" onClick={onReset}>
         Submit another

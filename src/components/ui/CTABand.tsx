@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-import { DepthGradient } from "@/components/brand/DepthGradient";
-import { TridentMark } from "@/components/brand/Logo";
+import { ChartGrid } from "@/components/brand/ChartGrid";
 
 export function CTABand({
   title,
@@ -13,20 +12,22 @@ export function CTABand({
 }) {
   return (
     <section className="relative overflow-hidden">
-      <DepthGradient waves={false} />
-      <TridentMark
-        aria-hidden
-        className="absolute -right-16 -top-16 h-96 w-96 text-current-400/5"
-      />
-      <div className="relative mx-auto max-w-7xl px-6 py-20 text-center md:py-24">
-        <h2 className="mx-auto max-w-2xl text-3xl font-bold text-white sm:text-4xl">
-          {title}
-        </h2>
-        {lede && (
-          <p className="mx-auto mt-4 max-w-xl text-lg text-mist-300">{lede}</p>
-        )}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-          {children}
+      <ChartGrid />
+      <div className="relative mx-auto max-w-7xl px-6 py-16 md:py-20">
+        <div className="grid items-end gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <h2 className="text-4xl text-foam-50 sm:text-5xl md:text-6xl">
+              {title}
+            </h2>
+            {lede && (
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-mist-300">
+                {lede}
+              </p>
+            )}
+          </div>
+          <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
+            {children}
+          </div>
         </div>
       </div>
     </section>

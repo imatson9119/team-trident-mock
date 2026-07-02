@@ -13,7 +13,7 @@ interface FieldShellProps {
 }
 
 const inputClass =
-  "w-full rounded-lg border border-foam-200 bg-white px-4 py-3 text-sm text-ink placeholder:text-mist-400 focus:border-current-500";
+  "w-full border border-foam-200 bg-white px-4 py-3 text-sm text-ink placeholder:text-mist-400 focus:border-ink";
 const inputErrorClass = "border-red-400";
 
 function FieldShell({ label, error, children }: FieldShellProps) {
@@ -160,7 +160,7 @@ export function FileField({
             onChange={(e) => onChange(name, e.target.files?.[0]?.name ?? "")}
             aria-invalid={invalid || undefined}
             aria-describedby={describedBy}
-            className={`${inputClass} file:mr-4 file:rounded-full file:border-0 file:bg-current-500/10 file:px-4 file:py-1.5 file:text-sm file:font-medium file:text-current-700 ${invalid ? inputErrorClass : ""}`}
+            className={`${inputClass} file:mr-4 file:border file:border-ink file:bg-transparent file:px-4 file:py-1.5 file:font-display file:text-sm file:font-semibold file:uppercase file:tracking-[0.08em] file:text-ink ${invalid ? inputErrorClass : ""}`}
           />
           {value && (
             <p className="mt-1.5 text-sm text-ink-soft">Selected: {value}</p>
@@ -194,7 +194,7 @@ export function ConsentCheckbox({
           onChange={(e) => onChange(name, e.target.checked ? "true" : "false")}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : undefined}
-          className="mt-0.5 h-4 w-4 shrink-0 accent-current-500"
+          className="mt-0.5 h-4 w-4 shrink-0 accent-brass-600"
         />
         <span>{label}</span>
       </label>
