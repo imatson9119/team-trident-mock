@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 
 const tones = {
-  teal: "bg-current-500/10 text-current-700 border-current-500/30",
-  brass: "bg-brass-500/10 text-brass-600 border-brass-500/30",
-  navy: "bg-abyss-800/5 text-abyss-800 border-abyss-800/20",
-  onDark: "bg-current-400/10 text-current-300 border-current-400/30",
+  teal: "border-current-500/50 text-current-700",
+  brass: "border-brass-500/60 text-brass-600",
+  navy: "border-abyss-800/40 text-abyss-800",
+  onDark: "border-mist-400/50 text-mist-300",
 } as const;
 
 export function Badge({
@@ -16,7 +16,7 @@ export function Badge({
 }) {
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium ${tones[tone]}`}
+      className={`inline-flex items-center border px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-[0.1em] ${tones[tone]}`}
     >
       {children}
     </span>

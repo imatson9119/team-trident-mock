@@ -39,7 +39,7 @@ export default function JobseekersPage() {
         eyebrow="For jobseekers"
         title={
           <>
-            Spearhead your <span className="text-current-400">job search</span>.
+            Spearhead your <span className="text-brass-400">job search</span>.
           </>
         }
         lede="We're a recruitment agency that starts with you — your capabilities, your goals, your next step — and matches them with quality positions in your field."
@@ -63,8 +63,8 @@ export default function JobseekersPage() {
             {supports.map(({ icon: Icon, title, text }, i) => (
               <Reveal key={title} delay={i * 100} className="h-full">
                 <Card className="h-full">
-                  <span className="w-fit rounded-lg bg-current-500/10 p-3 inline-block">
-                    <Icon aria-hidden="true" className="h-7 w-7 text-current-700" />
+                  <span className="inline-block">
+                    <Icon aria-hidden="true" className="h-7 w-7 text-brass-600" />
                   </span>
                   <h3 className="mt-5 text-xl font-bold text-abyss-900">{title}</h3>
                   <p className="mt-3 leading-relaxed text-ink-soft">{text}</p>

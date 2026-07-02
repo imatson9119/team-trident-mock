@@ -47,7 +47,7 @@ export default function MissionPage() {
         title={
           <>
             Empowering our world with highly skilled{" "}
-            <span className="text-current-400">people</span>.
+            <span className="text-brass-400">people</span>.
           </>
         }
         lede="That's our mission — and it has been since 2006, when we began recruiting U.S. military veterans into offshore and subsea construction careers. Rigorous selection and training turn potential into professionals; professionals power the industries the world depends on."
@@ -84,11 +84,11 @@ export default function MissionPage() {
           <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-5">
             {values.map((value, i) => (
               <Reveal key={value.name} delay={i * 80} className="h-full">
-                <div className="flex h-full flex-col rounded-xl border border-foam-200 bg-white p-6 text-center shadow-lg shadow-abyss-900/5">
-                  <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-abyss-900 font-display text-2xl font-bold text-current-400">
+                <div className="flex h-full flex-col border-t-2 border-ink pt-5">
+                  <span className="font-display text-5xl font-bold text-brass-600">
                     {value.letter}
                   </span>
-                  <h3 className="mt-4 text-lg font-bold text-abyss-900">
+                  <h3 className="mt-3 text-lg font-bold uppercase text-abyss-900">
                     {value.name}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-soft">

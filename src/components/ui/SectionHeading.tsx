@@ -1,41 +1,51 @@
 import type { ReactNode } from "react";
 
+/**
+ * Editorial section header: ruled top line, mono kicker on the left,
+ * display title beneath, optional supporting text set to the right
+ * on wide screens. Deliberately not centered.
+ */
 export function SectionHeading({
   eyebrow,
   title,
   lede,
-  align = "center",
   onDark = false,
 }: {
   eyebrow?: string;
   title: ReactNode;
   lede?: ReactNode;
-  align?: "left" | "center";
+  align?: "left" | "center"; // retained for call-site compatibility
   onDark?: boolean;
 }) {
   return (
     <div
-      className={`max-w-3xl ${align === "center" ? "mx-auto text-center" : ""}`}
+      className={`border-t-2 pt-6 ${onDark ? "border-foam-50/25" : "border-ink"}`}
     >
-      {eyebrow && (
-        <p
-          className={`eyebrow mb-3 ${onDark ? "text-current-400" : "text-current-700"}`}
-        >
-          {eyebrow}
-        </p>
-      )}
-      <h2
-        className={`text-3xl font-bold sm:text-4xl ${onDark ? "text-white" : "text-abyss-900"}`}
-      >
-        {title}
-      </h2>
-      {lede && (
-        <p
-          className={`mt-4 text-lg leading-relaxed ${onDark ? "text-mist-300" : "text-ink-soft"}`}
-        >
-          {lede}
-        </p>
-      )}
+      <div className="grid gap-6 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          {eyebrow && (
+            <p
+              className={`eyebrow mb-4 ${onDark ? "text-mist-300" : "text-ink-soft"}`}
+            >
+              {eyebrow}
+            </p>
+          )}
+          <h2
+            className={`text-4xl sm:text-5xl ${onDark ? "text-foam-50" : "text-abyss-900"}`}
+          >
+            {title}
+          </h2>
+        </div>
+        {lede && (
+          <p
+            className={`self-end text-base leading-relaxed lg:col-span-5 lg:col-start-8 ${
+              onDark ? "text-mist-300" : "text-ink-soft"
+            }`}
+          >
+            {lede}
+          </p>
+        )}
+      </div>
     </div>
   );
 }

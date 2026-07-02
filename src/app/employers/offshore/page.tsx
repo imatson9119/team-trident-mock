@@ -45,7 +45,7 @@ export default function OffshorePage() {
         title={
           <>
             Certified crews for subsea and{" "}
-            <span className="text-current-400">offshore</span> operations.
+            <span className="text-brass-400">offshore</span> operations.
           </>
         }
         lede={`Since ${site.founded}, Team Trident has been a premier provider of highly skilled offshore and subsea personnel — supplying talent for subsea construction, marine operations, and offshore engineering worldwide.`}
@@ -71,8 +71,8 @@ export default function OffshorePage() {
               <Reveal key={title} delay={i * 80} className="h-full">
                 <Card className="h-full">
                   <div className="flex items-start gap-4">
-                    <span className="shrink-0 rounded-lg bg-current-500/10 p-3">
-                      <Icon aria-hidden="true" className="h-6 w-6 text-current-700" />
+                    <span className="shrink-0">
+                      <Icon aria-hidden="true" className="h-6 w-6 text-brass-600" />
                     </span>
                     <div>
                       <h3 className="text-lg font-bold text-abyss-900">{title}</h3>
@@ -93,7 +93,7 @@ export default function OffshorePage() {
         <div className="mx-auto max-w-7xl px-6 py-20 md:py-28">
           <div className="grid items-center gap-14 lg:grid-cols-2">
             <Reveal>
-              <p className="eyebrow text-current-400">
+              <p className="eyebrow text-mist-300">
                 Team Ocean · Emerging markets division
               </p>
               <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
@@ -111,7 +111,7 @@ export default function OffshorePage() {
                 {site.teamOceanMarkets.map((market) => (
                   <li
                     key={market}
-                    className="rounded-full border border-current-400/40 px-4 py-1.5 text-sm font-medium text-current-300"
+                    className="border border-mist-400/50 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-foam-50"
                   >
                     {market}
                   </li>
@@ -120,13 +120,13 @@ export default function OffshorePage() {
             </Reveal>
             <Reveal delay={120}>
               <div className="rounded-xl border border-abyss-700 bg-abyss-800 p-8">
-                <h3 className="eyebrow text-current-400">
+                <h3 className="eyebrow text-mist-300">
                   Professional affiliations
                 </h3>
                 <ul className="mt-6 space-y-4">
                   {site.affiliations.map((a) => (
                     <li key={a.abbr} className="flex items-center gap-4">
-                      <span className="flex h-12 w-16 shrink-0 items-center justify-center rounded-lg border border-abyss-700 bg-abyss-900 font-mono text-sm font-medium text-current-300">
+                      <span className="flex h-12 w-16 shrink-0 items-center justify-center border border-abyss-700 bg-abyss-900 font-mono text-sm font-medium text-foam-50">
                         {a.abbr}
                       </span>
                       <span className="text-sm text-mist-300">{a.name}</span>

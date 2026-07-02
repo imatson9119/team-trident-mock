@@ -135,8 +135,13 @@ if (await page.getByRole("dialog", { name: "Cookie preferences" }).isVisible().c
   fail("cookie banner reappeared after accepting");
 } else console.log("  ✓ cookie consent persists across reload");
 
-// 5. Header dropdown navigates
-await page.getByRole("button", { name: "Employers" }).click();
+// 5a. Top-level menu label navigates to hub page
+await page.locator("header").getByRole("link", { name: "Employers" }).click();
+await page.waitForURL(/\/employers\/$/);
+console.log("  ✓ top-level menu item navigates");
+
+// 5b. Dropdown chevron opens submenu and links navigate
+await page.getByRole("button", { name: "Employers submenu" }).click();
 await page
   .locator("header")
   .getByRole("link", { name: /Offshore Staffing/ })

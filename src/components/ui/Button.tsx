@@ -5,21 +5,20 @@ type Variant = "primary" | "secondary" | "ghost" | "onDark";
 type Size = "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full font-display font-semibold transition-all duration-200 motion-safe:hover:-translate-y-0.5 disabled:opacity-60 disabled:pointer-events-none";
+  "inline-flex items-center justify-center gap-2 font-display font-semibold uppercase tracking-[0.08em] transition-colors duration-150 disabled:opacity-60 disabled:pointer-events-none";
 
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-brass-500 text-abyss-950 hover:bg-brass-400 shadow-lg shadow-brass-500/25",
+  primary: "bg-brass-600 text-white hover:bg-brass-500",
   secondary:
-    "border-2 border-current-500 text-current-700 hover:bg-current-500/10",
-  ghost: "text-current-700 hover:bg-current-500/10",
+    "border border-ink text-ink hover:bg-ink hover:text-foam-50",
+  ghost: "text-current-700 underline underline-offset-4 hover:text-brass-600",
   onDark:
-    "border-2 border-current-400/70 text-current-300 hover:bg-current-400/10",
+    "border border-foam-50/40 text-foam-50 hover:border-brass-400 hover:text-brass-400",
 };
 
 const sizes: Record<Size, string> = {
-  md: "px-6 py-2.5 text-sm",
-  lg: "px-8 py-3.5 text-base",
+  md: "px-5 py-2.5 text-sm",
+  lg: "px-7 py-3.5 text-base",
 };
 
 interface ButtonBaseProps {

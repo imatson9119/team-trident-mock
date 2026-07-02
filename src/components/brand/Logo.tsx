@@ -52,7 +52,7 @@ export function TridentMark({ className }: { className?: string }) {
 
 export function Logo({
   className,
-  markClassName = "text-current-400",
+  markClassName = "text-brass-500",
 }: {
   className?: string;
   markClassName?: string;
@@ -60,9 +60,8 @@ export function Logo({
   return (
     <span className={`inline-flex items-center gap-2.5 ${className ?? ""}`}>
       <TridentMark className={`h-9 w-9 ${markClassName}`} />
-      <span className="font-display text-lg font-bold tracking-tight leading-none">
-        TEAM
-        <span className="block text-current-400">TRIDENT</span>
+      <span className="font-display text-2xl font-bold uppercase leading-none tracking-tight">
+        Team Trident
       </span>
     </span>
   );

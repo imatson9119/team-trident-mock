@@ -26,7 +26,7 @@ export function JobBoard() {
 
   return (
     <div>
-      <div className="rounded-xl border border-foam-200 bg-white p-5 shadow-lg shadow-abyss-900/5">
+      <div className="border-y-2 border-ink py-5">
         <div className="flex flex-col gap-4 md:flex-row md:items-center">
           <div className="relative flex-1">
             <Search
@@ -39,14 +39,14 @@ export function JobBoard() {
               placeholder="Search by title, location, or keyword…"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="w-full rounded-full border border-foam-200 bg-foam-50 py-3 pl-11 pr-4 text-sm placeholder:text-mist-400 focus:border-current-500"
+              className="w-full border border-foam-200 bg-white py-3 pl-11 pr-4 text-sm placeholder:text-mist-400 focus:border-ink"
             />
           </div>
           <select
             aria-label="Filter by employment type"
             value={type}
             onChange={(e) => setType(e.target.value as JobType | "All")}
-            className="rounded-full border border-foam-200 bg-foam-50 px-4 py-3 text-sm"
+            className="border border-foam-200 bg-white px-4 py-3 text-sm"
           >
             <option value="All">All employment types</option>
             {jobTypes.map((t) => (
@@ -68,10 +68,10 @@ export function JobBoard() {
               type="button"
               aria-pressed={category === c}
               onClick={() => setCategory(c)}
-              className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
+              className={`border px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors ${
                 category === c
-                  ? "border-current-500 bg-current-500 text-white"
-                  : "border-foam-200 bg-white text-ink-soft hover:border-current-500/50"
+                  ? "border-ink bg-ink text-foam-50"
+                  : "border-foam-200 bg-white text-ink-soft hover:border-ink"
               }`}
             >
               {c}
@@ -80,25 +80,28 @@ export function JobBoard() {
         </div>
       </div>
 
-      <p aria-live="polite" className="mt-6 text-sm text-ink-soft">
-        Showing <strong>{filtered.length}</strong> open{" "}
+      <p
+        aria-live="polite"
+        className="mt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-soft"
+      >
+        Showing {filtered.length} open{" "}
         {filtered.length === 1 ? "position" : "positions"}
       </p>
 
       {filtered.length > 0 ? (
-        <div className="mt-4 grid gap-5 md:grid-cols-2">
+        <div className="mt-2 border-t border-foam-200">
           {filtered.map((job) => (
             <JobCard key={job.slug} job={job} />
           ))}
         </div>
       ) : (
-        <div className="mt-4 flex flex-col items-center rounded-xl border border-dashed border-foam-200 bg-white px-6 py-16 text-center">
+        <div className="mt-4 flex flex-col items-center border border-dashed border-foam-200 bg-white px-6 py-16 text-center">
           <SearchX aria-hidden="true" className="h-10 w-10 text-mist-400" />
-          <p className="mt-4 font-display font-semibold text-abyss-900">
+          <p className="mt-4 font-display text-xl font-semibold text-abyss-900">
             No positions match your search.
           </p>
           <p className="mt-1 max-w-md text-sm text-ink-soft">
-            Try clearing a filter — or submit your resume anyway. We screen
+            Try clearing a filter, or submit your resume anyway. We screen
             every application against new openings for a full year.
           </p>
         </div>

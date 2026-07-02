@@ -39,8 +39,8 @@ export default function StaffingPage() {
           <div className="mt-14 grid gap-6 lg:grid-cols-2">
             <Reveal className="h-full">
               <Card className="h-full">
-                <span className="w-fit rounded-lg bg-current-500/10 p-3 inline-block">
-                  <CalendarClock aria-hidden="true" className="h-7 w-7 text-current-700" />
+                <span className="inline-block">
+                  <CalendarClock aria-hidden="true" className="h-7 w-7 text-brass-600" />
                 </span>
                 <h3 className="mt-5 text-xl font-bold text-abyss-900">
                   Contract services
@@ -55,8 +55,8 @@ export default function StaffingPage() {
             </Reveal>
             <Reveal delay={100} className="h-full">
               <Card className="h-full">
-                <span className="w-fit rounded-lg bg-current-500/10 p-3 inline-block">
-                  <Repeat aria-hidden="true" className="h-7 w-7 text-current-700" />
+                <span className="inline-block">
+                  <Repeat aria-hidden="true" className="h-7 w-7 text-brass-600" />
                 </span>
                 <h3 className="mt-5 text-xl font-bold text-abyss-900">
                   Contract-to-hire
@@ -77,7 +77,7 @@ export default function StaffingPage() {
       <section className="relative overflow-hidden bg-abyss-900">
         <div className="mx-auto max-w-4xl px-6 py-20 text-center md:py-28">
           <Reveal>
-            <p className="eyebrow text-current-400">Case study</p>
+            <p className="eyebrow text-mist-300">Case study</p>
             <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
               Staying flexible through the downturn
             </h2>

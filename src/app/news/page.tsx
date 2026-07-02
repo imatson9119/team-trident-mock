@@ -17,10 +17,10 @@ export const metadata: Metadata = {
 };
 
 const headerTints: Record<string, string> = {
-  "Client Success": "from-current-700 to-abyss-800",
-  "Veteran Spotlight": "from-brass-600 to-abyss-800",
-  Company: "from-abyss-700 to-abyss-900",
-  Industry: "from-current-500 to-abyss-700",
+  "Client Success": "bg-current-700",
+  "Veteran Spotlight": "bg-brass-600",
+  Company: "bg-abyss-900",
+  Industry: "bg-abyss-700",
 };
 
 export default function NewsPage() {
@@ -39,10 +39,10 @@ export default function NewsPage() {
               <Reveal key={article.slug} delay={i * 70} className="h-full">
                 <Link
                   href={`/news/${article.slug}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-xl border border-foam-200 bg-white shadow-lg shadow-abyss-900/5 transition-all duration-200 hover:border-current-500/50 motion-safe:hover:-translate-y-1"
+                  className="group flex h-full flex-col overflow-hidden rounded-xl border border-foam-200 bg-white shadow-lg shadow-abyss-900/5 transition-colors duration-150 hover:border-brass-500"
                 >
                   <div
-                    className={`relative h-36 bg-gradient-to-br ${headerTints[article.category] ?? headerTints.Company}`}
+                    className={`relative h-36 ${headerTints[article.category] ?? headerTints.Company}`}
                   >
                     <WavePattern className="text-white/25" />
                     <span className="absolute bottom-4 left-5">

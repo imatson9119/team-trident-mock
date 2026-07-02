@@ -1,23 +1,31 @@
 /**
- * Concentric sonar rings, used behind stats and testimonial sections.
+ * Static concentric range rings, drawn like a radar chart overlay.
  * Decorative only; parent must be `relative overflow-hidden`.
  */
 export function SonarRings({ className }: { className?: string }) {
   return (
-    <div
+    <svg
+      viewBox="0 0 400 400"
       aria-hidden="true"
-      className={`pointer-events-none absolute ${className ?? ""}`}
+      className={`pointer-events-none absolute h-[26rem] w-[26rem] ${className ?? ""}`}
+      fill="none"
     >
-      <div className="relative h-[28rem] w-[28rem]">
-        {[0, 1, 2].map((i) => (
-          <div
-            key={i}
-            className="absolute inset-0 rounded-full border border-current-400/30 motion-safe:animate-sonar"
-            style={{ animationDelay: `${i * 1.6}s` }}
-          />
-        ))}
-        <div className="absolute inset-[42%] rounded-full bg-current-400/20 blur-xl" />
-      </div>
-    </div>
+      {[60, 110, 160, 195].map((r) => (
+        <circle
+          key={r}
+          cx="200"
+          cy="200"
+          r={r}
+          stroke="rgb(143 176 200 / 0.18)"
+          strokeWidth="1"
+        />
+      ))}
+      <path
+        d="M200 5v390M5 200h390"
+        stroke="rgb(143 176 200 / 0.12)"
+        strokeWidth="1"
+      />
+      <circle cx="200" cy="200" r="3" fill="rgb(224 90 31 / 0.7)" />
+    </svg>
   );
 }

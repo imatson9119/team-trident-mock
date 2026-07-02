@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Cookie } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { useConsent } from "@/lib/useConsent";
 
@@ -17,38 +16,35 @@ export function CookieBanner() {
     <div
       role="dialog"
       aria-label="Cookie preferences"
-      className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-xl rounded-xl border border-abyss-700 bg-abyss-900/95 p-6 text-sm shadow-2xl backdrop-blur"
+      className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-xl border border-ink bg-foam-50 p-6 text-sm shadow-2xl"
     >
-      <div className="flex items-start gap-3">
-        <Cookie aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-brass-500" />
-        <div>
-          <p className="font-display font-semibold text-white">
-            We value your privacy
-          </p>
-          <p className="mt-1 leading-relaxed text-mist-300">
-            We use essential cookies to make this site work, and optional
-            analytics cookies to understand how it is used. You can change
-            your choice anytime via &ldquo;Cookie preferences&rdquo; in the
-            footer.
-          </p>
-        </div>
-      </div>
+      <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-brass-600">
+        Cookies
+      </p>
+      <p className="mt-2 font-display text-xl font-semibold text-abyss-900">
+        We value your privacy
+      </p>
+      <p className="mt-1 leading-relaxed text-ink-soft">
+        We use essential cookies to make this site work, and optional
+        analytics cookies to understand how it is used. You can change your
+        choice anytime via &ldquo;Cookie preferences&rdquo; in the footer.
+      </p>
 
       {showPrefs && (
-        <div className="mt-4 space-y-3 rounded-lg border border-abyss-700 bg-abyss-800 p-4">
+        <div className="mt-4 space-y-3 border border-foam-200 bg-white p-4">
           <label className="flex items-center justify-between gap-4">
-            <span className="text-foam-100">
+            <span className="text-ink">
               Strictly necessary
-              <span className="block text-xs text-mist-400">
+              <span className="block text-xs text-ink-soft">
                 Required for the site to function. Always on.
               </span>
             </span>
-            <input type="checkbox" checked disabled className="h-4 w-4 accent-current-500" />
+            <input type="checkbox" checked disabled className="h-4 w-4 accent-brass-600" />
           </label>
           <label className="flex items-center justify-between gap-4">
-            <span className="text-foam-100">
+            <span className="text-ink">
               Analytics
-              <span className="block text-xs text-mist-400">
+              <span className="block text-xs text-ink-soft">
                 Helps us improve the site. Off by default.
               </span>
             </span>
@@ -56,7 +52,7 @@ export function CookieBanner() {
               type="checkbox"
               checked={analytics}
               onChange={(e) => setAnalytics(e.target.checked)}
-              className="h-4 w-4 accent-current-500"
+              className="h-4 w-4 accent-brass-600"
             />
           </label>
         </div>
@@ -68,7 +64,7 @@ export function CookieBanner() {
         </Button>
         <Button
           size="md"
-          variant="onDark"
+          variant="secondary"
           onClick={() => save(showPrefs ? analytics : false)}
         >
           {showPrefs ? "Save preferences" : "Necessary only"}
@@ -77,7 +73,7 @@ export function CookieBanner() {
           <button
             type="button"
             onClick={() => setShowPrefs(true)}
-            className="text-current-300 underline-offset-4 hover:underline"
+            className="text-current-700 underline underline-offset-4 hover:text-brass-600"
           >
             Manage preferences
           </button>
